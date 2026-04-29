@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Iyah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent-red: #d81b60;
+            --white: #ffffff;
+            --env-color: #fdfdfd;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #fce4ec, #f8d7da, #fff5f5, #fce4ec);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Playfair Display', serif;
+            overflow: hidden; 
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .desk {
+            display: flex;
+            gap: 60px;
+            z-index: 10;
+        }
+
+        /* --- THE ENVELOPE DESIGN --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px; 
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .envelope-wrapper:hover { transform: translateY(-10px) rotate(1deg); }
+
+        .envelope {
+            position: relative;
+            width: 100%; height: 100%;
+            background: var(--env-color);
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The Flap (Triangle Top) */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-top: 110px solid #f2f2f2; /* Light grey for the flap */
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            z-index: 3;
+        }
+
+        /* The Side Folds */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 0;
+            border-bottom: 100px solid #f9f9f9;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            z-index: 2;
+        }
+
+        .label {
+            position: absolute;
+            bottom: 25px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--accent-red);
+            z-index: 10;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+        }
+
+        /* --- THE MODAL OVERLAY --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 800px;
+            max-height: 85vh;
+            border-radius: 24px;
+            position: relative;
+            padding: 60px 40px 40px 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            overflow-y: auto !important; 
+            display: block; 
+            animation: modalFadeIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Visible Scrollbar */
+        .modal-content::-webkit-scrollbar { width: 10px; }
+        .modal-content::-webkit-scrollbar-track { background: #fff1f6; border-radius: 10px; }
+        .modal-content::-webkit-scrollbar-thumb { background: var(--accent-red); border-radius: 10px; }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 40px;
+            color: #ddd;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+        .close-btn:hover { color: var(--accent-red); }
+
+        h2 { 
+            font-family: 'Dancing Script', cursive; 
+            color: var(--accent-red); 
+            font-size: 3rem; 
+            text-align: center;
+            margin: 0 0 30px 0;
+        }
+        
+        .message-text { 
+            font-size: 1.3rem; 
+            line-height: 1.8; 
+            color: #333; 
+            white-space: pre-line; 
+        }
+
+        .signature { 
+            text-align: right; 
+            font-family: 'Great Vibes', cursive; 
+            font-size: 3rem; 
+            color: var(--accent-red); 
+            margin-top: 50px;
+        }
+
+        .heart { position: fixed; pointer-events: none; z-index: 2000; }
+    </style>
+</head>
+<body>
+
+    <div class="desk">
+        <div class="envelope-wrapper" onclick="openModal('photoModal')">
+            <div class="envelope"><div class="label">Our Moments</div></div>
+        </div>
+
+        <div class="envelope-wrapper" onclick="openModal('letterModal')">
+            <div class="envelope"><div class="label">Para kay Iyah ❤️</div></div>
+        </div>
+    </div>
+
+    <div id="photoModal" class="modal-overlay" onclick="closeModals()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeModals()">×</button>
+            <h2>Treasured Memories</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <img src="Unknown-2.jpg" alt="1" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-9.jpg" alt="2" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-13.jpg" alt="3" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-14.jpg" alt="4" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                 <img src="Unknown-15.jpg" alt="5" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-12.jpg" alt="6" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-10.jpg" alt="7" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-16.jpg" alt="8" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                  <img src="Unknown-7.jpg" alt="9" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-8.jpg" alt="10" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-10.jpg" alt="11" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-11.jpg" alt="12" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                  <img src="Unknown-13.jpg" alt="13" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-15.jpg" alt="14" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-17.jpg" alt="15" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <img src="Unknown-4.jpg" alt="16" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+    </div>
+
+    <div id="letterModal" class="modal-overlay" onclick="closeModals()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeModals()">×</button>
+            <h2>Hi my baby Iyah ❤️</h2>
+            <div class="message-text">Happy 18th Birthday my baby Iyah
+Grabe 18 ka na omg ang tanda mo na HAHAHAHA charotttt pero parang kailan lang nuong nagpapanotice ako at miyat miya ako like ng like sa ig stories mo tapos bigla kitang inaya mag Cande HAHAHAHHA nuong time na you were just someone I met tapos now, ikaw na yung pinakaimportanteng tao sa buhay ko.
+
+Today isn’t just your birthday it’s the start of a new chapter for you syempre legal age na po ikaw and stuff, gusto ko lng po malaman mo na sobrang proud ako sa’yo.
+Proud ako ksi look at you, you became a person na may mabuting puso mo kaya lab na lab ikaw ng mama eh. I am also so proud of you dahil sobrang lakas mo dahil kahit man may problema na dumating lagi mo pong nilalabanan, hindi mo lang po pansin pero sobrang lakas mo po dahil kahit ano man ang ibato sayo ni God you always fight through it. Kahit man nahihirapan ka you always finds ways na mapasaya mo yung mga tao sa paligid mo and I am so proud of you for it. 
+Especially me you made me so proud dahil you don’t know how much you’ve changed my life.
+Sa totoo lng Before you, okay lang ako yung tipong oks lng walang pakealam sa buhay pero nung dumating ka, you made a huge difference in it. Yung tipong you made me so much happier, you conpleted me, at lalong lalo na you made meaning and color to my life na hindi ko po namamalayan na meron po pala akong ganun. 
+To the point na ikaw na po yung naging dahilan kung bakit yung simpleng araw ko nagiging special dahil po alam ko na nandyan ka.
+
+Gusto ko lng po malaman mo na know you mean so much to me that words can never explain.
+Hindi ka lang  po girlfriend ko ikaw po yung pahinga ko, yung lakas ko, at yung taong gusto kong kasama sa lahat ng darating sa atin.
+
+As you turn 18 na po I want to promise sayo na lagi po akong nandito sa tabi mo eto man po ay sa mga panalo mo, sa mga challenges mo sa buhay, sa mga araw na masaya ka, at lalo na sa mga araw na hindi. I will always support you and cheer for you. Hinding hindi po ako mawawala sa tabi mo, I will always be here by your side. 
+My baby Iyah you  deserve everything good in this world, and I wish that lahat ng pangarap, plano, at yung mga nais mong maging ay matupad lahat yan. Because I know that you deserve it.
+
+So today I hope you feel kung gaano ka kaspecial sa akin at kung gaano kita kamahal. Don’t ever forget na nandito ako lagi para sayo. Loving you unconditionally and always supporting you no matter what. 
+
+Happy 18th birthday my baby Iyah. Thank you for making me the happiest.
+I love you, always.
+
+I love you so much… sobra sobra ❤️</div>
+            <div class="signature">Mahal na mahal kita,<br>[Chris]</div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+            document.querySelector('#' + id + ' .modal-content').scrollTop = 0;
+            createHearts();
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.color = '#d81b60';
+                    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    document.body.appendChild(heart);
+                    heart.animate([{ transform: `translateY(0)`, opacity: 1 }, { transform: `translateY(-110vh)`, opacity: 0 }], { duration: 4000 });
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
